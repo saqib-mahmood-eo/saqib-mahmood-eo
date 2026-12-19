@@ -1,0 +1,363 @@
+<title>Saqib Mahmood portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal portfolio website of Saqib Mahmood, a geospatial analyst in Lahore who maps crops from radar and optical satellite imagery. One page with project case studies, research, experience, skills and contact, plus buttons for a PDF portfolio and CV. Teal and dark-green design with a five-colour crop strip; also called a GIS portfolio or remote sensing portfolio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky five-item menu, hero with two download buttons, six case studies in one repeated template, research, timeline, eight skills, contact. */
+:root{
+  --bg:#F6F9F8; --surface:#FFFFFF; --fg:#10201E; --muted:#4A5D5A; --line:#C7D3D0;
+  --accent:#0B5D52; --accent-fg:#FFFFFF; --band:#0A2F2B; --band-fg:#F2F7F6; --tile:#EAF3F1; --status:#B45309;
+  --maize:#E8672F; --rice:#E9A100; --cane:#2878D8; --veg:#E57BA6; --land:#1FAE7A;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1514; --surface:#121E1D; --fg:#E8F0EE; --muted:#9DB2AE; --line:#294240;
+  --accent:#3FC4AE; --accent-fg:#06201C; --band:#071C1A; --band-fg:#F2F7F6; --tile:#172927; --status:#F0A04B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1514; --surface:#121E1D; --fg:#E8F0EE; --muted:#9DB2AE; --line:#294240;
+  --accent:#3FC4AE; --accent-fg:#06201C; --band:#071C1A; --band-fg:#F2F7F6; --tile:#172927; --status:#F0A04B; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);padding-block:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:var(--head);line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+img{display:block;max-width:100%;height:auto;border-radius:6px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto}
+/* nav */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font:600 1.05rem var(--head);color:var(--fg);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:4px;overflow-x:auto;min-width:0}
+.top nav a{font:500 .92rem var(--body);color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.top nav a:hover{color:var(--fg);background:var(--tile)}
+/* hero */
+.hero{background:var(--band);color:var(--band-fg);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding:56px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.hero .wrap{padding-bottom:44px}
+.eyebrow{font:500 .85rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9FD6CB;margin:0 0 14px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:700;letter-spacing:-.01em}
+.lead{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:46ch;margin:18px 0 0;color:#D5E6E2}
+.intro{max-width:62ch;margin:18px 0 0;color:#B9D1CC}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;font:600 1rem var(--body);text-decoration:none;padding:12px 20px;border-radius:8px;border:2px solid #fff;color:#fff}
+.btn.primary{background:#fff;color:#0A2F2B}
+.btn:hover{transform:translateY(-1px)}
+.strip{display:flex;height:6px}.strip i{flex:1}
+/* sections */
+section{padding-block:64px}
+.sec-h{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+.sec-h p{margin:0;color:var(--muted);max-width:60ch}
+.case{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:10px;padding:clamp(18px,4vw,32px);margin-bottom:28px}
+.case h3{font-size:clamp(1.3rem,3vw,1.7rem)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+.tag{font:600 .75rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--status)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:22px 0}
+.stat{background:var(--tile);border-radius:8px;padding:12px 14px}
+.stat b{display:block;font:700 1.5rem var(--head);color:var(--accent);line-height:1.1}
+.stat span{font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 28px;margin:20px 0}
+.grid h4{margin:0 0 4px;font:600 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.grid p{margin:0}
+figure{margin:20px 0 0}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;max-width:75ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.figs figure{margin:0}
+.role{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.role b{font-family:var(--head)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0;padding:0;list-style:none}
+.steps li{background:var(--tile);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.steps li b{display:block;font:600 .75rem var(--body);letter-spacing:.08em;color:var(--accent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.two .case{margin:0}
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--line)}
+.timeline li{position:relative;padding:0 0 28px 6px}
+.timeline li::before{content:"";position:absolute;left:-30px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.timeline time{font:500 .85rem var(--body);color:var(--muted)}
+.timeline h3{font-size:1.15rem;margin:2px 0 4px}
+.timeline p{margin:0;max-width:68ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;list-style:none;margin:0;padding:0}
+.skills li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-weight:500}
+.skills li span{display:block;font-weight:400;font-size:.86rem;color:var(--muted)}
+.contact{background:var(--band);color:var(--band-fg);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.contact h2{font-size:clamp(1.8rem,5vw,2.6rem)}
+.contact p{max-width:52ch;color:#C5DCD7}
+.contact .links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px;font-size:1.05rem}
+.contact a{color:#fff;font-weight:500}
+.copy{font:500 .9rem var(--body);background:transparent;color:#fff;border:1px solid #6FA89F;border-radius:6px;padding:6px 12px;cursor:pointer}
+.foot{font-size:.85rem;color:var(--muted);padding-block:24px 32px;max-width:70ch}
+.herogrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-art{margin:0}.hero-art img{width:100%;border-radius:10px;border:1px solid #2C5750}
+.hero-art figcaption{color:#9FBFB9}
+.about{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:44px;align-items:center}
+.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.about .txt{border-left:2px solid var(--line);padding-left:44px}
+.about h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:12px}
+.about p{margin:0 0 12px;max-width:58ch}
+.hl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.hl-bar .sec-h{margin:0}
+.hl-btns{display:flex;gap:8px}
+.hl-btns button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:1.2rem;cursor:pointer}
+.hl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;min-width:0}
+.hl a{flex:0 0 min(82%,330px);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--fg);display:flex;flex-direction:column}
+.hl img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:0;background:#fff}
+.hl .c{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.hl b{font:600 1.05rem var(--head)}
+.hl span{font-size:.9rem;color:var(--muted)}
+.hl em{font:500 .85rem var(--body);color:var(--accent);font-style:normal;margin-top:4px}
+@media (max-width:800px){.herogrid{grid-template-columns:1fr;gap:28px}.about{grid-template-columns:1fr;gap:24px}.about img{max-width:260px}.about .txt{border-left:0;padding-left:0}}
+@media (max-width:560px){html{scroll-padding-top:100px}section{padding-block:44px}.top .wrap{flex-direction:column;align-items:flex-start;gap:0;height:auto;padding-top:8px}.brand{font-size:.98rem}.top nav{width:100%;margin-left:-10px}.top nav a{padding:8px 8px;font-size:.85rem}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Saqib Mahmood</a>
+    <nav aria-label="Main menu">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap herogrid">
+    <div class="hero-text">
+    <p class="eyebrow">Geospatial analyst · Lahore, Pakistan</p>
+    <h1>Crop maps where optical satellites can't see.</h1>
+    <p class="lead">I map rice, maize and sugarcane from radar and optical imagery, and I lead the SAR work at Farmdar.</p>
+    <p class="intro">Monsoon cloud and winter smog hide crops for weeks at a time. Radar sees through both. I fuse radar with optical data, train the models, automate the pipeline end to end, then check the result against ground data.</p>
+    <div class="btns">
+      <a class="btn primary" href="Saqib_Mahmood_Portfolio.pdf">Download portfolio PDF</a>
+      <a class="btn" href="Saqib_Mahmood_CV.pdf">Download CV</a>
+    </div>
+    </div>
+    <figure class="hero-art"><img src="img/philippines-crop-map.jpg" width="986" height="660" alt="Crop map of a Philippine pilot province: classified tiles and a close-up of maize, rice, sugarcane and other land in five colours"><figcaption>A classified crop map from the Philippines project.</figcaption></figure>
+  </div>
+  <div class="strip" aria-hidden="true"><i style="background:var(--maize)"></i><i style="background:var(--rice)"></i><i style="background:var(--cane)"></i><i style="background:var(--veg)"></i><i style="background:var(--land)"></i></div>
+</div>
+
+<div class="wrap">
+<section id="about">
+  <div class="about">
+    <img src="img/saqib-photo.jpg" width="640" height="640" alt="Portrait of Saqib Mahmood in a grey jacket and white shirt">
+    <div class="txt">
+      <h2>About me</h2>
+      <p>I'm a Geospatial Analyst in the GeoAI department at Farmdar in Lahore, where I lead our SAR work and build crop maps from radar and optical satellite imagery.</p>
+      <p>I joined in September 2025 as a Geospatial Associate and was promoted to Analyst. Beside full-time work I'm doing an MPhil in Space Science at the University of the Punjab, on sugarcane in Punjab and Sindh.</p>
+      <p>I present results in English to client teams from Myanmar, the Philippines and Thailand.</p>
+    </div>
+  </div>
+</section>
+
+<section id="highlights" style="padding-top:0">
+  <div class="hl-bar">
+    <div class="sec-h"><h2>Highlights</h2></div>
+    <div class="hl-btns"><button type="button" id="hl-prev" aria-label="Previous highlight">&#8249;</button><button type="button" id="hl-next" aria-label="Next highlight">&#8250;</button></div>
+  </div>
+  <div class="hl" id="hl" role="region" aria-label="Highlighted projects" tabindex="0">
+    <a href="#p-myanmar"><img src="img/myanmar-rice-classes.jpg" width="1400" height="404" loading="lazy" alt="Rice class maps of three sample areas in Myanmar"><div class="c"><b>Rice under cloud, Myanmar</b><span>99,347 acres of rice mapped from radar</span><em>Read the case study</em></div></a>
+    <a href="#p-philippines"><img src="img/philippines-crop-map.jpg" width="986" height="660" loading="lazy" alt="Crop map of a Philippine pilot province"><div class="c"><b>Maize in the Philippines</b><span>96.8% accuracy on held-out fields</span><em>Read the case study</em></div></a>
+    <a href="#p-delineation"><img src="img/delineation-closeup.jpg" width="1400" height="846" loading="lazy" alt="Detected field boundaries around small fields and villages"><div class="c"><b>Field boundary delineation</b><span>Double-counted area cut from 20.5 to 4.6 acres</span><em>Read the case study</em></div></a>
+    <a href="#p-national"><img src="img/crop-count-map.jpg" width="1100" height="1299" loading="lazy" alt="Map of Punjab and Sindh showing how many of six crops are mapped in each place"><div class="c"><b>National crop-type mapping</b><span>Six crops across Pakistan, team project</span><em>Read the case study</em></div></a>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-h"><h2>Projects</h2><p>Work from Farmdar, where I am a Geospatial Analyst, and from my earlier GIS role. Client names are left out on purpose.</p></div>
+
+  <article class="case" id="p-myanmar" style="--c:var(--cane)">
+    <h3>Rice mapping under year-round cloud cover, Myanmar</h3>
+    <div class="meta"><span class="tag">Delivered 16 Oct 2026</span><span>Farmdar · SAR + optical fusion · for a rice-sector client</span></div>
+    <div class="stats">
+      <div class="stat"><b>161,790</b><span>acres analysed</span></div>
+      <div class="stat"><b>99,347</b><span>acres of rice, as 199,655 field polygons</span></div>
+      <div class="stat"><b>233</b><span>areas of interest in 5 districts</span></div>
+      <div class="stat"><b>~90%</b><span>of surveyed rice correctly mapped (3,500+ field plots)</span></div>
+    </div>
+    <div class="grid">
+      <div><h4>Problem</h4><p>Monsoon cloud hides the crop from optical satellites for most of the season.</p></div>
+      <div><h4>Method</h4><p>Sentinel-1 VV/VH radar (terrain-flattened, speckle-filtered, two orbit tracks per area) fused with Sentinel-2 NDVI and a water index. Rice is found by its flood-then-canopy radar curve, using an XGBoost model, then per-area rules and field polygons.</p></div>
+      <div><h4>Result</h4><p>The crop scan, sowing dates, crop stages and weekly harvest updates all came from SAR. No false rice on control sites; checked against 3,500+ ground-survey plots and three published rice maps. A harvest report followed in the first week of December.</p></div>
+    </div>
+    <figure><img src="img/myanmar-rice-classes.jpg" width="1400" height="404" loading="lazy" alt="Rice class maps for three sample areas, separating monsoon rice, double-cropped rice and dry-season rice from non-rice land"><figcaption>Three sample areas from the draft model, each pixel classed by its radar season curve. Channels, roads and villages (grey) trace between the paddies.</figcaption></figure>
+    <p class="role"><b>My role:</b> two-person team. I co-developed the method with a colleague, then we scaled it from 132 to 233 areas for the final delivery.</p>
+  </article>
+
+  <article class="case" id="p-philippines" style="--c:var(--maize)">
+    <h3>Maize mapping in the Philippines, from one province outward</h3>
+    <div class="meta"><span class="tag">Pilot done · extending nationwide</span><span>For a multinational agri-science company · radar-led fusion, five crop classes</span></div>
+    <div class="stats">
+      <div class="stat"><b>96.8%</b><span>accuracy on 98 held-out fields</span></div>
+      <div class="stat"><b>0.957</b><span>macro F1</span></div>
+      <div class="stat"><b>95.4%</b><span>overall accuracy, 5 km spatial cross-validation</span></div>
+      <div class="stat"><b>0.89</b><span>maize F1 (0.94 per field)</span></div>
+      <div class="stat"><b>487</b><span>ground-truth fields</span></div>
+      <div class="stat"><b>~885,000</b><span>acres mapped in phase one</span></div>
+    </div>
+    <div class="grid">
+      <div><h4>Problem</h4><p>Tell maize apart from rice, sugarcane and other land across a 2.6-million-acre pilot province.</p></div>
+      <div><h4>Method</h4><p>Sentinel-1 time-series features and an XGBoost model, built on the solo radar workflow I developed for Thailand in July 2026.</p></div>
+      <div><h4>Result</h4><p>Accuracy figures above, on fields the model never saw. The method is now being extended to more provinces.</p></div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/philippines-crop-map.jpg" width="986" height="660" loading="lazy" alt="Crop map of the pilot area: classified tiles and a 3 km close-up dominated by maize fields among rice, sugarcane and other land"><figcaption>Classified pilot tiles and a 3 km close-up.</figcaption></figure>
+      <figure><img src="img/philippines-radar-curves.jpg" width="1039" height="270" loading="lazy" alt="Radar backscatter curves from April to September for maize, rice, sugarcane, other vegetation and other land on two satellite tracks"><figcaption>Each crop's radar curve over the season, which the model learns from.</figcaption></figure>
+    </div>
+    <p class="role"><b>My role:</b> I led the remote-sensing R&amp;D and defined the method. Together with our ML engineer we automated the pipeline on JupyterHub in the AWS cloud and trained the model.</p>
+  </article>
+
+  <article class="case" style="--c:var(--land)">
+    <h3>Sugarcane monitoring and sugar-mill deliveries</h3>
+    <div class="meta"><span class="tag">2026–27 season</span><span>Farmdar · Cropscan · team project</span></div>
+    <div class="grid">
+      <div><h4>Problem</h4><p>A sugar mill needs a pre-harvest estimate of the cane standing in its area, because it sets how long the mill runs in its short crushing season. Weekly reports from November to January show cut against standing cane.</p></div>
+      <div><h4>Result</h4><p>Validated against field data at 95–100%, on fields down to 0.2–0.5 acres.</p></div>
+      <div><h4>My part</h4><p>Field-by-field time-series quality control of the delivered data. This season I introduced Sentinel-1 radar into the weekly reports and worked on the switch from Sentinel-2, because November and December smog hides optical images.</p></div>
+    </div>
+    <p style="margin:18px 0 0"><b style="font-family:var(--head)">How I run deliveries end to end</b></p>
+    <ol class="steps">
+      <li><b>1 · PLAN</b>Split areas, set deadlines</li>
+      <li><b>2 · PRODUCE</b>Teammates map in parallel</li>
+      <li><b>3 · QA</b>Check every output, merge into one deliverable</li>
+      <li><b>4 · PRESENT</b>Walk founders through the results</li>
+      <li><b>5 · HAND OFF</b>Hand data to the automation team for dashboards</li>
+    </ol>
+  </article>
+
+  <article class="case" id="p-delineation" style="--c:var(--veg)">
+    <h3>Field boundary delineation, now on every project</h3>
+    <div class="meta"><span class="tag">Introduced by me</span><span>Farmdar · open-source samgeo on basemap imagery</span></div>
+    <div class="stats">
+      <div class="stat"><b>20.5 → 4.6</b><span>acres of double-counted area, after majority vote</span></div>
+      <div class="stat"><b>69,023</b><span>clean fields (~83,800 acres) for one mill</span></div>
+      <div class="stat"><b>~30</b><span>sugar mills a year, plus international clients</span></div>
+    </div>
+    <div class="grid">
+      <div><h4>Problem</h4><p>Our earlier segmentation approach needed a lot of manual quality control.</p></div>
+      <div><h4>Method</h4><p>I adapted the open-source samgeo library (Meta's Segment Anything Model, pretrained) and tuned it for our imagery. For one mill I tested six ways of combining dates and chose a majority vote across three.</p></div>
+      <div><h4>Result</h4><p>Clean field edges and less manual QC. I ran it by hand at first; the team then automated it as a pipeline. In Myanmar it produced the 199,655 rice field polygons.</p></div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/delineation-full-aoi.jpg" width="986" height="875" loading="lazy" alt="Automatically detected field boundaries in black covering a whole area of interest, outlined in blue, beside a river"><figcaption>A full area of interest from the Myanmar rice project.</figcaption></figure>
+      <figure><img src="img/delineation-closeup.jpg" width="1400" height="846" loading="lazy" alt="Close-up of detected field boundaries tracing individual small fields, channels and village tree clusters"><figcaption>Close-up: boundaries follow small fields, channels and villages. Basemap imagery © Google.</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="case" id="p-national" style="--c:var(--rice)">
+    <h3>National crop-type mapping, Pakistan</h3>
+    <div class="meta"><span class="tag">Team project</span><span>Six crops · 2014–2025 · district by district</span></div>
+    <div class="grid">
+      <div><h4>Problem</h4><p>Map wheat, sugarcane, cotton, rice, spring maize and fall maize across the country, year after year.</p></div>
+      <div><h4>Method</h4><p>Random Forest on Sentinel imagery (Landsat in the early years), in two stages: a phenological profile model screens seasonal crop behaviour, then a spectral profile model separates the target crop within the selected areas. Geoprocessing removes salt-and-pepper noise.</p></div>
+      <div><h4>Result</h4><p>Checked with accuracy metrics and crop-phenology analysis: about 85–90%.</p></div>
+    </div>
+    <figure><img src="img/national-workflow.jpg" width="1400" height="661" loading="lazy" alt="Four-step workflow diagram: area of interest, phenological profile model, spectral profile model, geoprocessing and final output"><figcaption>The mapping workflow, from area of interest to crop maps and polygons.</figcaption></figure>
+    <div class="figs">
+      <figure><img src="img/thesis-crop-layers.jpg" width="1400" height="1168" loading="lazy" alt="Six maps of Punjab and Sindh showing where mapped crop fields exist for sugarcane, rice, wheat, spring maize, fall maize and cotton, with three study districts outlined in red"><figcaption>Where mapped fields exist for each of the six crops across Punjab and Sindh. The three MPhil study districts are outlined in red.</figcaption></figure>
+      <figure><img src="img/crop-count-map.jpg" width="1100" height="1299" loading="lazy" alt="Map of Punjab and Sindh shading each grid cell by how many of the six crops are mapped there, from one to six"><figcaption>How many of the six crops are mapped in each place. The densest cover is in central and eastern Punjab.</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="case" style="--c:var(--accent)">
+    <h3>Land-records digitisation, Punjab</h3>
+    <div class="meta"><span class="tag">Sep 2024 – Sep 2025</span><span>GIS Editor · Asian Consulting Engineers</span></div>
+    <div class="grid">
+      <div><h4>Problem</h4><p>Historical Mussavie (cadastral) maps across Punjab, including Rawalpindi, Faisalabad and Kamalia, existed only on paper, for the World Bank-funded PULSE project.</p></div>
+      <div><h4>Method</h4><p>A year of georeferencing and digitising the maps, integrating GNSS survey points to correct positional errors, and running Python topology and attribute checks.</p></div>
+    </div>
+  </article>
+</section>
+
+<section id="research">
+  <div class="sec-h"><h2>Research</h2><p>Alongside full-time work I study for an MPhil in Space Science at the University of the Punjab.</p></div>
+  <div class="two">
+    <article class="case">
+      <h3>MPhil thesis</h3>
+      <div class="meta"><span class="tag">Due Feb 2027</span><span>Supervisor: Dr Shahid Parvez</span></div>
+      <p>Remote Sensing and GeoAI based Spatio-Temporal Analysis of Sugarcane Crop Dynamics in Selected Sites of Punjab and Sindh, Pakistan.</p>
+      <p>Uses Sentinel-1 and Sentinel-2. MPhil Space Science, University of the Punjab, September 2025 to present, weekend programme.</p>
+      <p>Study districts: Faisalabad, Rahim Yar Khan and Mirpur Khas (outlined in red in the maps under national crop mapping).</p>
+    </article>
+    <article class="case">
+      <h3>Manuscript, prepared for submission</h3>
+      <div class="meta"><span class="tag">2026</span><span>Co-first author · Remote Sensing (MDPI)</span></div>
+      <p>Weaker soil-moisture coupling of crop fluorescence and EVI in irrigated than in rainfed cropland of Punjab and Sindh. 410,309 observations, 2018–2024.</p>
+      <p>My roles: methodology, software, analysis, data curation, visualisation and first draft.</p>
+    </article>
+  </div>
+  <div class="figs" style="margin-top:28px">
+    <figure><img src="img/manuscript-abstract.jpg" width="1400" height="712" loading="lazy" alt="Graphical abstract: a radar chart comparing how strongly crop indices follow soil moisture in irrigated and rainfed cropland, with four findings in text"><figcaption>Graphical abstract of the manuscript: irrigated and rainfed cropland under drought.</figcaption></figure>
+    <figure><img src="img/manuscript-study-area.jpg" width="1400" height="1166" loading="lazy" alt="Map of Punjab and Sindh showing pure irrigated cropland in blue, pure rainfed cropland in orange and mixed cropland in grey"><figcaption>Study area: pure irrigated and rainfed cropland in Punjab and Sindh.</figcaption></figure>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-h"><h2>Experience</h2></div>
+  <ol class="timeline">
+    <li><time>Sep 2025 – present</time><h3>Geospatial Analyst, GeoAI Department, Farmdar</h3><p>Joined as Geospatial Associate and was promoted to Analyst. I present results in English to client teams from Myanmar, the Philippines and Thailand.</p></li>
+    <li><time>Sep 2025 – present</time><h3>MPhil Space Science, University of the Punjab</h3><p>Weekend programme beside full-time work.</p></li>
+    <li><time>Oct 2025</time><h3>NASA ARSET training</h3><p>Fundamentals of Remote Sensing; Hyperspectral Data for Land and Coastal Systems.</p></li>
+    <li><time>Sep 2024 – Sep 2025</time><h3>GIS Editor, Asian Consulting Engineers</h3><p>Digitised historical cadastral maps across Punjab for the PULSE project.</p></li>
+    <li><time>2020 – 2024</time><h3>BS Space Science, University of the Punjab</h3><p>Taught in English. Final project on small-satellite constellations in low Earth orbit.</p></li>
+  </ol>
+</section>
+
+<section id="skills">
+  <div class="sec-h"><h2>Skills</h2><p>The tools I use most.</p></div>
+  <ul class="skills">
+    <li>Python<span>Pipelines, geopandas, topology checks</span></li>
+    <li>Google Earth Engine<span>Used daily</span></li>
+    <li>Sentinel-1 SAR<span>VV/VH time series</span></li>
+    <li>Sentinel-2 optical<span>NDVI and water indices</span></li>
+    <li>SAR + optical fusion<span>Cloud-proof crop mapping</span></li>
+    <li>XGBoost and Random Forest<span>With spatial cross-validation</span></li>
+    <li>QGIS and ArcGIS Pro<span>Also ENVI and ERDAS Imagine</span></li>
+    <li>Segment Anything (samgeo)<span>Field boundary delineation</span></li>
+  </ul>
+</section>
+</div>
+
+<div class="contact">
+  <div class="wrap">
+    <section id="contact">
+      <h2>Let's talk about crop mapping.</h2>
+      <p>For a project, a supervisor's question or a Master's application, email is the quickest way to reach me.</p>
+      <div class="links">
+        <span id="mail">xaqib.mahmood273@gmail.com</span>
+        <button class="copy" id="copy" type="button">Copy email address</button>
+        <a href="https://www.linkedin.com/in/saqib-mahmood-rs" rel="noopener">LinkedIn profile</a>
+        <a href="https://github.com/saqib-mahmood-eo" rel="noopener">GitHub profile</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap"><p class="foot">Project visuals shown with Farmdar's permission. Basemap imagery © Google where shown. Client names are not published.</p></div>
+</main>
+
+<script>
+(function(){
+  var s=document.getElementById('hl');if(!s)return;
+  function go(d){var w=s.firstElementChild?s.firstElementChild.getBoundingClientRect().width+16:300;s.scrollBy({left:d*w,behavior:'smooth'})}
+  document.getElementById('hl-prev').addEventListener('click',function(){go(-1)});
+  document.getElementById('hl-next').addEventListener('click',function(){go(1)});
+  s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+})();
+(function(){
+  var b=document.getElementById('copy'),t=document.getElementById('mail');
+  b.addEventListener('click',function(){
+    var txt=t.textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied'},sel)}catch(e){sel()}
+  });
+})();
+</script>
