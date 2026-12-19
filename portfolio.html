@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Saqib Mahmood</title>
+<meta name="description" content="Crop mapping, field delineation and research projects by Saqib Mahmood.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Saqib Mahmood</a>
+<nav aria-label="Main menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<div class="wrap"><div class="pagehead"><h1>Portfolio</h1><p>Eight projects: crop mapping with radar and optical satellites, field delineation, land records and research. Client names are left out on purpose.</p></div>
+<section style="padding-top:28px"><div class="tiles"><a class="tile" style="--c:var(--cane)" href="projects/myanmar-rice.html"><img src="img/myanmar-rice-classes.jpg" width="1400" height="404" loading="lazy" alt="Rice class maps of three sample areas in Myanmar"><div class="c"><b>Rice under cloud, Myanmar</b><span>99,347 acres of rice mapped from radar</span></div></a><a class="tile" style="--c:var(--maize)" href="projects/philippines-maize.html"><img src="img/philippines-crop-map.jpg" width="986" height="660" loading="lazy" alt="Crop map of a Philippine pilot province"><div class="c"><b>Maize in the Philippines</b><span>96.8% accuracy on held-out fields</span></div></a><a class="tile" style="--c:var(--land)" href="projects/sugarcane-monitoring.html"><div class="ph">Text-only project</div><div class="c"><b>Sugarcane monitoring</b><span>Weekly reports for sugar mills, 95–100% validated</span></div></a><a class="tile" style="--c:var(--veg)" href="projects/field-delineation.html"><img src="img/delineation-closeup.jpg" width="1400" height="846" loading="lazy" alt="Detected field boundaries around small fields and villages"><div class="c"><b>Field boundary delineation</b><span>Double-counted area cut from 20.5 to 4.6 acres</span></div></a><a class="tile" style="--c:var(--rice)" href="projects/national-crop-mapping.html"><img src="img/crop-count-map.jpg" width="1100" height="1299" loading="lazy" alt="Map of Punjab and Sindh showing how many of six crops are mapped in each place"><div class="c"><b>National crop-type mapping</b><span>Six crops across Pakistan, team project</span></div></a><a class="tile" style="--c:var(--accent)" href="projects/land-records.html"><div class="ph">Text-only project</div><div class="c"><b>Land-records digitisation</b><span>A year of cadastral map digitising for PULSE</span></div></a><a class="tile" style="--c:var(--accent)" href="projects/mphil-thesis.html"><img src="img/thesis-crop-layers.jpg" width="1400" height="1168" loading="lazy" alt="Six crop coverage maps of Punjab and Sindh with study districts outlined in red"><div class="c"><b>MPhil thesis</b><span>Sugarcane with Sentinel-1 and Sentinel-2, due Feb 2027</span></div></a><a class="tile" style="--c:var(--cane)" href="projects/drought-manuscript.html"><img src="img/manuscript-abstract.jpg" width="1400" height="712" loading="lazy" alt="Graphical abstract comparing irrigated and rainfed cropland under drought"><div class="c"><b>Manuscript, prepared for submission</b><span>410,309 observations, 2018–2024</span></div></a></div></section></div>
+<div class="contact"><div class="wrap"><section id="contact">
+<h2>Let's talk about crop mapping.</h2>
+<p>For a project, a collaboration or a research question, email is the quickest way to reach me.</p>
+<div class="links">
+<span id="mail">xaqib.mahmood273@gmail.com</span>
+<button class="copy" id="copy" type="button">Copy email address</button>
+<a href="https://www.linkedin.com/in/saqib-mahmood-rs" rel="noopener">LinkedIn profile</a>
+<a href="https://github.com/saqib-mahmood-eo" rel="noopener">GitHub profile</a>
+</div></section></div></div>
+<div class="wrap"><p class="foot">Project visuals shown with Farmdar's permission. Basemap imagery © Google where shown. Client names are not published. © 2026 Saqib Mahmood.</p></div>
+</main>
+<script>
+(function(){var b=document.getElementById('copy'),t=document.getElementById('mail');
+b.addEventListener('click',function(){var x=t.textContent;
+function sel(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+try{navigator.clipboard.writeText(x).then(function(){b.textContent='Copied'},sel)}catch(e){sel()}});})();
+var s=document.getElementById('hl');if(s){
+function go(d){var w=s.firstElementChild?s.firstElementChild.getBoundingClientRect().width+16:300;s.scrollBy({left:d*w,behavior:'smooth'})}
+document.getElementById('hl-prev').addEventListener('click',function(){go(-1)});
+document.getElementById('hl-next').addEventListener('click',function(){go(1)});
+s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});}
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Saqib Mahmood</title>
+<meta name="description" content="About Saqib Mahmood, a geospatial analyst who maps crops from radar and optical satellite imagery.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Saqib Mahmood</a>
+<nav aria-label="Main menu"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="portfolio.html">Portfolio</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<div class="wrap"><div class="pagehead"><h1>About me</h1></div>
+<section style="padding-top:28px"><div class="about">
+<img src="img/saqib-photo.jpg" width="640" height="640" alt="Portrait of Saqib Mahmood in a grey jacket and white shirt">
+<div class="txt">
+<p>I'm a Geospatial Analyst in the GeoAI department at Farmdar in Lahore, where I lead our SAR work and build crop maps from radar and optical satellite imagery.</p>
+<p>I joined in September 2025 as a Geospatial Associate and was promoted to Analyst. Beside full-time work I'm doing an MPhil in Space Science at the University of the Punjab, on sugarcane in Punjab and Sindh.</p>
+<p>I present results in English to client teams from Myanmar, the Philippines and Thailand.</p>
+<p><a class="btn solid" href="Saqib_Mahmood_CV.pdf">Download CV</a></p>
+</div></div></section>
+<section style="padding-top:0"><div class="sec-h"><h2>Research interests</h2></div>
+<ul class="chips"><li>Crop mapping with SAR and optical data</li><li>Agricultural remote sensing</li><li>Sugarcane monitoring</li><li>Drought and crop response</li><li>GeoAI for field delineation</li></ul></section>
+<section style="padding-top:0"><div class="sec-h"><h2>Technical skills</h2></div>
+<ul class="chips"><li>Python</li><li>Google Earth Engine</li><li>Sentinel-1 SAR</li><li>Sentinel-2</li><li>XGBoost and Random Forest</li><li>QGIS and ArcGIS Pro</li><li>ENVI and ERDAS Imagine</li><li>samgeo</li></ul></section>
+<section style="padding-top:0"><div class="sec-h"><h2>Certificates</h2></div>
+<ul class="skills"><li>NASA ARSET: Fundamentals of Remote Sensing<span>October 2025</span></li><li>NASA ARSET: Hyperspectral Data for Land and Coastal Systems<span>October 2025</span></li></ul></section></div>
+<div class="contact"><div class="wrap"><section id="contact">
+<h2>Let's talk about crop mapping.</h2>
+<p>For a project, a collaboration or a research question, email is the quickest way to reach me.</p>
+<div class="links">
+<span id="mail">xaqib.mahmood273@gmail.com</span>
+<button class="copy" id="copy" type="button">Copy email address</button>
+<a href="https://www.linkedin.com/in/saqib-mahmood-rs" rel="noopener">LinkedIn profile</a>
+<a href="https://github.com/saqib-mahmood-eo" rel="noopener">GitHub profile</a>
+</div></section></div></div>
+<div class="wrap"><p class="foot">Project visuals shown with Farmdar's permission. Basemap imagery © Google where shown. Client names are not published. © 2026 Saqib Mahmood.</p></div>
+</main>
+<script>
+(function(){var b=document.getElementById('copy'),t=document.getElementById('mail');
+b.addEventListener('click',function(){var x=t.textContent;
+function sel(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+try{navigator.clipboard.writeText(x).then(function(){b.textContent='Copied'},sel)}catch(e){sel()}});})();
+var s=document.getElementById('hl');if(s){
+function go(d){var w=s.firstElementChild?s.firstElementChild.getBoundingClientRect().width+16:300;s.scrollBy({left:d*w,behavior:'smooth'})}
+document.getElementById('hl-prev').addEventListener('click',function(){go(-1)});
+document.getElementById('hl-next').addEventListener('click',function(){go(1)});
+s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});}
+</script>
+</body></html>

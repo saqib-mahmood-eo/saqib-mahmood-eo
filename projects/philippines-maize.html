@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maize mapping in the Philippines, from one province outward | Saqib Mahmood</title>
+<meta name="description" content="A radar-led crop map separating maize from rice, sugarcane and other land.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">Saqib Mahmood</a>
+<nav aria-label="Main menu"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../portfolio.html" aria-current="page">Portfolio</a><a href="../resume.html">Resume</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="../portfolio.html">&larr; All projects</a></p><h1>Maize mapping in the Philippines, from one province outward</h1><p>A radar-led crop map separating maize from rice, sugarcane and other land.</p></div>
+<article class="case" style="--c:var(--maize);margin-top:24px"><div class="meta" style="margin:0 0 16px"><span class="tag">Pilot done · extending nationwide</span><span>For a multinational agri-science company · radar-led fusion, five crop classes</span></div>
+<div class="stats"><div class="stat"><b>96.8%</b><span>accuracy on 98 held-out fields</span></div><div class="stat"><b>0.957</b><span>macro F1</span></div><div class="stat"><b>95.4%</b><span>overall accuracy, 5 km spatial cross-validation</span></div><div class="stat"><b>0.89</b><span>maize F1 (0.94 per field)</span></div><div class="stat"><b>487</b><span>ground-truth fields</span></div><div class="stat"><b>~885,000</b><span>acres mapped in phase one</span></div></div><div class="grid"><div><h4>Problem</h4><p>Tell maize apart from rice, sugarcane and other land across a 2.6-million-acre pilot province.</p></div><div><h4>Method</h4><p>Sentinel-1 time-series features and an XGBoost model, built on the solo radar workflow I developed for Thailand in July 2026.</p></div><div><h4>Result</h4><p>Accuracy figures above, on fields the model never saw. The method is now being extended to more provinces.</p></div></div><div class="figs"><figure><img src="../img/philippines-crop-map.jpg" width="986" height="660" loading="lazy" alt="Crop map of the pilot area: classified tiles and a 3 km close-up dominated by maize fields among rice, sugarcane and other land"><figcaption>Classified pilot tiles and a 3 km close-up.</figcaption></figure><figure><img src="../img/philippines-radar-curves.jpg" width="1039" height="270" loading="lazy" alt="Radar backscatter curves from April to September for maize, rice, sugarcane, other vegetation and other land on two satellite tracks"><figcaption>Each crop's radar curve over the season, which the model learns from.</figcaption></figure></div><p class="role"><b>My role:</b> I led the remote-sensing R&amp;D and defined the method. Together with our ML engineer we automated the pipeline on JupyterHub in the AWS cloud and trained the model.</p><p class="role"><b>Tools:</b> Sentinel-1, XGBoost, Python, JupyterHub on AWS.</p>
+</article><div class="pager"><a href="myanmar-rice.html">&larr; Rice under cloud, Myanmar</a><a href="sugarcane-monitoring.html">Sugarcane monitoring &rarr;</a></div><p class="more"><a class="btn solid" href="../Saqib_Mahmood_Portfolio.pdf">Download portfolio PDF</a></p></div>
+<div class="contact"><div class="wrap"><section id="contact">
+<h2>Let's talk about crop mapping.</h2>
+<p>For a project, a collaboration or a research question, email is the quickest way to reach me.</p>
+<div class="links">
+<span id="mail">xaqib.mahmood273@gmail.com</span>
+<button class="copy" id="copy" type="button">Copy email address</button>
+<a href="https://www.linkedin.com/in/saqib-mahmood-rs" rel="noopener">LinkedIn profile</a>
+<a href="https://github.com/saqib-mahmood-eo" rel="noopener">GitHub profile</a>
+</div></section></div></div>
+<div class="wrap"><p class="foot">Project visuals shown with Farmdar's permission. Basemap imagery © Google where shown. Client names are not published. © 2026 Saqib Mahmood.</p></div>
+</main>
+<script>
+(function(){var b=document.getElementById('copy'),t=document.getElementById('mail');
+b.addEventListener('click',function(){var x=t.textContent;
+function sel(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+try{navigator.clipboard.writeText(x).then(function(){b.textContent='Copied'},sel)}catch(e){sel()}});})();
+var s=document.getElementById('hl');if(s){
+function go(d){var w=s.firstElementChild?s.firstElementChild.getBoundingClientRect().width+16:300;s.scrollBy({left:d*w,behavior:'smooth'})}
+document.getElementById('hl-prev').addEventListener('click',function(){go(-1)});
+document.getElementById('hl-next').addEventListener('click',function(){go(1)});
+s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});}
+</script>
+</body></html>

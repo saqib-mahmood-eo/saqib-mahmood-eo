@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>National crop-type mapping, Pakistan | Saqib Mahmood</title>
+<meta name="description" content="Six crops, 2014–2025, mapped district by district with Random Forest.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">Saqib Mahmood</a>
+<nav aria-label="Main menu"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../portfolio.html" aria-current="page">Portfolio</a><a href="../resume.html">Resume</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="../portfolio.html">&larr; All projects</a></p><h1>National crop-type mapping, Pakistan</h1><p>Six crops, 2014–2025, mapped district by district with Random Forest.</p></div>
+<article class="case" style="--c:var(--rice);margin-top:24px"><div class="meta" style="margin:0 0 16px"><span class="tag">Team project</span><span>Six crops · 2014–2025 · district by district</span></div>
+<div class="grid"><div><h4>Problem</h4><p>Map wheat, sugarcane, cotton, rice, spring maize and fall maize across the country, year after year.</p></div><div><h4>Method</h4><p>Random Forest on Sentinel imagery (Landsat in the early years), in two stages: a phenological profile model screens seasonal crop behaviour, then a spectral profile model separates the target crop within the selected areas. Geoprocessing removes salt-and-pepper noise.</p></div><div><h4>Result</h4><p>Checked with accuracy metrics and crop-phenology analysis: about 85–90%.</p></div></div><figure><img src="../img/national-workflow.jpg" width="1400" height="661" loading="lazy" alt="Four-step workflow diagram: area of interest, phenological profile model, spectral profile model, geoprocessing and final output"><figcaption>The mapping workflow, from area of interest to crop maps and polygons.</figcaption></figure><div class="figs"><figure><img src="../img/thesis-crop-layers.jpg" width="1400" height="1168" loading="lazy" alt="Six maps of Punjab and Sindh showing where mapped crop fields exist for sugarcane, rice, wheat, spring maize, fall maize and cotton, with three study districts outlined in red"><figcaption>Where mapped fields exist for each of the six crops across Punjab and Sindh. The three MPhil study districts are outlined in red.</figcaption></figure><figure><img src="../img/crop-count-map.jpg" width="1100" height="1299" loading="lazy" alt="Map of Punjab and Sindh shading each grid cell by how many of the six crops are mapped there, from one to six"><figcaption>How many of the six crops are mapped in each place. The densest cover is in central and eastern Punjab.</figcaption></figure></div><p class="role"><b>Tools:</b> Random Forest, Sentinel-2, Landsat, Google Earth Engine, QGIS.</p>
+</article><div class="pager"><a href="field-delineation.html">&larr; Field boundary delineation</a><a href="land-records.html">Land-records digitisation &rarr;</a></div><p class="more"><a class="btn solid" href="../Saqib_Mahmood_Portfolio.pdf">Download portfolio PDF</a></p></div>
+<div class="contact"><div class="wrap"><section id="contact">
+<h2>Let's talk about crop mapping.</h2>
+<p>For a project, a collaboration or a research question, email is the quickest way to reach me.</p>
+<div class="links">
+<span id="mail">xaqib.mahmood273@gmail.com</span>
+<button class="copy" id="copy" type="button">Copy email address</button>
+<a href="https://www.linkedin.com/in/saqib-mahmood-rs" rel="noopener">LinkedIn profile</a>
+<a href="https://github.com/saqib-mahmood-eo" rel="noopener">GitHub profile</a>
+</div></section></div></div>
+<div class="wrap"><p class="foot">Project visuals shown with Farmdar's permission. Basemap imagery © Google where shown. Client names are not published. © 2026 Saqib Mahmood.</p></div>
+</main>
+<script>
+(function(){var b=document.getElementById('copy'),t=document.getElementById('mail');
+b.addEventListener('click',function(){var x=t.textContent;
+function sel(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+try{navigator.clipboard.writeText(x).then(function(){b.textContent='Copied'},sel)}catch(e){sel()}});})();
+var s=document.getElementById('hl');if(s){
+function go(d){var w=s.firstElementChild?s.firstElementChild.getBoundingClientRect().width+16:300;s.scrollBy({left:d*w,behavior:'smooth'})}
+document.getElementById('hl-prev').addEventListener('click',function(){go(-1)});
+document.getElementById('hl-next').addEventListener('click',function(){go(1)});
+s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});}
+</script>
+</body></html>

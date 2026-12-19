@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field boundary delineation, now on every project | Saqib Mahmood</title>
+<meta name="description" content="Clean field edges from open-source segmentation, tuned for our imagery.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">Saqib Mahmood</a>
+<nav aria-label="Main menu"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../portfolio.html" aria-current="page">Portfolio</a><a href="../resume.html">Resume</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<div class="wrap"><div class="pagehead"><p class="crumb"><a href="../portfolio.html">&larr; All projects</a></p><h1>Field boundary delineation, now on every project</h1><p>Clean field edges from open-source segmentation, tuned for our imagery.</p></div>
+<article class="case" style="--c:var(--veg);margin-top:24px"><div class="meta" style="margin:0 0 16px"><span class="tag">Introduced by me</span><span>Farmdar · open-source samgeo on basemap imagery</span></div>
+<div class="stats"><div class="stat"><b>20.5 → 4.6</b><span>acres of double-counted area, after majority vote</span></div><div class="stat"><b>69,023</b><span>clean fields (~83,800 acres) for one mill</span></div><div class="stat"><b>~30</b><span>sugar mills a year, plus international clients</span></div></div><div class="grid"><div><h4>Problem</h4><p>Our earlier segmentation approach needed a lot of manual quality control.</p></div><div><h4>Method</h4><p>I adapted the open-source samgeo library (Meta's Segment Anything Model, pretrained) and tuned it for our imagery. For one mill I tested six ways of combining dates and chose a majority vote across three.</p></div><div><h4>Result</h4><p>Clean field edges and less manual QC. I ran it by hand at first; the team then automated it as a pipeline. In Myanmar it produced the 199,655 rice field polygons.</p></div></div><div class="figs"><figure><img src="../img/delineation-full-aoi.jpg" width="986" height="875" loading="lazy" alt="Automatically detected field boundaries in black covering a whole area of interest, outlined in blue, beside a river"><figcaption>A full area of interest from the Myanmar rice project.</figcaption></figure><figure><img src="../img/delineation-closeup.jpg" width="1400" height="846" loading="lazy" alt="Close-up of detected field boundaries tracing individual small fields, channels and village tree clusters"><figcaption>Close-up: boundaries follow small fields, channels and villages. Basemap imagery © Google.</figcaption></figure></div><p class="role"><b>Tools:</b> samgeo (segment-geospatial), Python, QGIS.</p>
+</article><div class="pager"><a href="sugarcane-monitoring.html">&larr; Sugarcane monitoring</a><a href="national-crop-mapping.html">National crop-type mapping &rarr;</a></div><p class="more"><a class="btn solid" href="../Saqib_Mahmood_Portfolio.pdf">Download portfolio PDF</a></p></div>
+<div class="contact"><div class="wrap"><section id="contact">
+<h2>Let's talk about crop mapping.</h2>
+<p>For a project, a collaboration or a research question, email is the quickest way to reach me.</p>
+<div class="links">
+<span id="mail">xaqib.mahmood273@gmail.com</span>
+<button class="copy" id="copy" type="button">Copy email address</button>
+<a href="https://www.linkedin.com/in/saqib-mahmood-rs" rel="noopener">LinkedIn profile</a>
+<a href="https://github.com/saqib-mahmood-eo" rel="noopener">GitHub profile</a>
+</div></section></div></div>
+<div class="wrap"><p class="foot">Project visuals shown with Farmdar's permission. Basemap imagery © Google where shown. Client names are not published. © 2026 Saqib Mahmood.</p></div>
+</main>
+<script>
+(function(){var b=document.getElementById('copy'),t=document.getElementById('mail');
+b.addEventListener('click',function(){var x=t.textContent;
+function sel(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+try{navigator.clipboard.writeText(x).then(function(){b.textContent='Copied'},sel)}catch(e){sel()}});})();
+var s=document.getElementById('hl');if(s){
+function go(d){var w=s.firstElementChild?s.firstElementChild.getBoundingClientRect().width+16:300;s.scrollBy({left:d*w,behavior:'smooth'})}
+document.getElementById('hl-prev').addEventListener('click',function(){go(-1)});
+document.getElementById('hl-next').addEventListener('click',function(){go(1)});
+s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});}
+</script>
+</body></html>
