@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e1a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Planner</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080e1a;color:#e8eef7;font:16px system-ui,sans-serif}form{width:min(320px,86vw);text-align:center}input,button{width:100%;box-sizing:border-box;font:inherit;padding:13px;border-radius:12px;border:1px solid #30456a;margin-top:10px}button{background:#0f766e;color:#fff;border:0;font-weight:700}#m{color:#c4534d;min-height:20px}</style></head><body>
+<form id="f" hidden><img src="icon-192.png" width="84" height="84" alt=""><h2>My 2027 Planner</h2><input id="p" type="password" placeholder="Passphrase" autocomplete="current-password" autocapitalize="off"><button>Open</button><p id="m"></p></form>
+<script>
+(async()=>{
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const K='planner_key',hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),unhex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+const f=document.getElementById('f'),m=document.getElementById('m');
+const buf=new Uint8Array(await (await fetch('app.enc')).arrayBuffer()),salt=buf.slice(0,16),iv=buf.slice(16,28),data=buf.slice(28);
+const open=async raw=>{const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data));localStorage.setItem(K,hex(raw));
+  const h=t.replace('<head>','<head><link rel="manifest" href="manifest.webmanifest">');document.open();document.write(h);document.close()};
+const saved=localStorage.getItem(K);if(saved){try{await open(unhex(saved));return}catch(e){localStorage.removeItem(K)}}
+f.hidden=false;f.onsubmit=async e=>{e.preventDefault();m.textContent='Opening…';try{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('p').value.trim()),'PBKDF2',false,['deriveBits']);await open(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},b,256)))}catch(x){m.textContent='Wrong passphrase.'}};
+})();
+</script></body></html>
