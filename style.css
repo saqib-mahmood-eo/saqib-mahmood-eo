@@ -151,3 +151,5 @@ body{margin:0}
 .strip{display:none}
 .hero .btn{border-color:#F5F0E6;color:#F5F0E6;background:transparent}
 .btn.cta,.hero .btn.cta,.btn.solid{background:var(--cta);border-color:var(--cta);color:#fff}
+
+@media (min-width:700px){.case .grid:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
